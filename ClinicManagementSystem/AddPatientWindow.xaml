@@ -1,0 +1,222 @@
+<Window x:Class="ClinicManagementSystem.AddPatientWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Patient Registration" Height="650" Width="450"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        FontFamily="Segoe UI">
+    <Window.Resources>
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#2563EB"/>
+        <SolidColorBrush x:Key="BorderSubtleBrush" Color="#E2E8F0"/>
+        <SolidColorBrush x:Key="TextDarkBrush" Color="#0F172A"/>
+        <SolidColorBrush x:Key="TextMutedBrush" Color="#64748B"/>
+        
+        <Style x:Key="InputLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextDarkBrush}"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+
+        <Style x:Key="ModernTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" CornerRadius="8" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="White">
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="False"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TextDarkBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="White" CornerRadius="16" BorderThickness="1" BorderBrush="{StaticResource BorderSubtleBrush}">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="30" ShadowDepth="0" Opacity="0.15" Color="Black"/>
+        </Border.Effect>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid Margin="32">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <Border Grid.Row="0" Background="#EFF6FF" CornerRadius="12,12,0,0" Padding="24" MouseDown="HeaderBorder_MouseDown">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Background="{StaticResource PrimaryBrush}" Width="40" Height="40" CornerRadius="10" Margin="0,0,16,0">
+                            <Path Data="M12,4A4,4,0,1,1,8,8,4,4,0,0,1,12,4M12,14C8.67,14,6,16,6,20V22H18V20C18,16,15.33,14,12,14Z" Fill="White" Stretch="Uniform" Margin="10"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="New Patient Registration" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextDarkBrush}"/>
+                            <TextBlock Text="Complete the clinical file and financial terms" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Content Area -->
+                <Border Grid.Row="1" Background="White" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1,0,1,1" CornerRadius="0,0,12,12" Padding="24">
+                    <StackPanel>
+                        <!-- Basic Info -->
+                        <Grid Margin="0,0,0,24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                <TextBlock Text="Full Name" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBox x:Name="NameInput" Height="40" VerticalContentAlignment="Center" Padding="12,0"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                <TextBlock Text="Phone Number" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBox x:Name="PhoneInput" Height="40" VerticalContentAlignment="Center" Padding="12,0"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                <TextBlock Text="Date of Birth" Style="{StaticResource InputLabelStyle}"/>
+                                <DatePicker x:Name="DobInput" Height="40" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                <TextBlock Text="Gender" Style="{StaticResource InputLabelStyle}"/>
+                                <ComboBox x:Name="GenderInput" Height="40" VerticalContentAlignment="Center" SelectedIndex="0">
+                                    <ComboBoxItem Content="Female"/>
+                                    <ComboBoxItem Content="Male"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+
+                        <Separator Background="{StaticResource BorderSubtleBrush}" Margin="0,0,0,24"/>
+
+                        <!-- Doctor Assignments & Financials -->
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="Assign Doctors &amp; Financials" Style="{StaticResource InputLabelStyle}"/>
+                            <Border BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="1">
+                                <DataGrid x:Name="DoctorsDataGrid" 
+                                         Height="200" 
+                                         AutoGenerateColumns="False" 
+                                         CanUserAddRows="False"
+                                         HeadersVisibility="Column"
+                                         GridLinesVisibility="Horizontal"
+                                         HorizontalGridLinesBrush="{StaticResource BorderSubtleBrush}"
+                                         Background="White"
+                                         BorderThickness="0">
+                                    <DataGrid.Columns>
+                                        <DataGridTemplateColumn Header="Select" Width="50">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <CheckBox IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" 
+                                                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        
+                                        <DataGridTextColumn Header="Doctor Name" Binding="{Binding Doctor.Name}" IsReadOnly="True" Width="*"/>
+                                        
+                                        <DataGridTemplateColumn Header="Paid (ج.م)" Width="100">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox Text="{Binding AmountPaid, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:N2}}" 
+                                                         IsEnabled="{Binding IsSelected}" 
+                                                         BorderThickness="0" Padding="4"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                        
+                                        <DataGridTemplateColumn Header="Sessions" Width="80">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBox Text="{Binding SessionsPurchased, UpdateSourceTrigger=PropertyChanged}" 
+                                                             IsEnabled="{Binding IsSelected}" 
+                                                             BorderThickness="0" Padding="4"/>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+                                        <DataGridTemplateColumn Header="Routine Days" Width="180">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <ItemsControl ItemsSource="{Binding DayOptions}" IsEnabled="{Binding IsSelected}">
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate>
+                                                                <StackPanel Orientation="Horizontal"/>
+                                                            </ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <CheckBox Content="{Binding DayName}" 
+                                                                          IsChecked="{Binding IsChecked, UpdateSourceTrigger=PropertyChanged}" 
+                                                                          Margin="0,0,5,0" FontSize="10"/>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Footer -->
+                <Grid Grid.Row="2" Margin="0,24,0,0">
+                    <Button Content="Cancel Registration" HorizontalAlignment="Left" Width="150" Height="44" Background="Transparent" BorderBrush="{StaticResource BorderSubtleBrush}" Cursor="Hand" Click="Cancel_Click"/>
+                    <Button Content="Save &amp; Open File" HorizontalAlignment="Right" Width="200" Height="44" Style="{StaticResource PrimaryButtonStyle}" Click="Save_Click"/>
+                </Grid>
+            </Grid>
+        </ScrollViewer>
+    </Border>
+</Window>

@@ -1,0 +1,328 @@
+<Window x:Class="ClinicManagementSystem.Dashboard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Clinic Management System - Dashboard"
+        Height="800"
+        Width="1280"
+        MinHeight="600"
+        MinWidth="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#F8FAFC"
+        FontFamily="Segoe UI">
+    <Window.Resources>
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#2563EB"/>
+        <SolidColorBrush x:Key="SidebarTextBrush" Color="#475569"/>
+        <SolidColorBrush x:Key="BorderSubtleBrush" Color="#E2E8F0"/>
+        <SolidColorBrush x:Key="TextDarkBrush" Color="#0F172A"/>
+        <SolidColorBrush x:Key="TextMutedBrush" Color="#64748B"/>
+        <SolidColorBrush x:Key="AccentGreenBrush" Color="#16A34A"/>
+        <SolidColorBrush x:Key="AccentOrangeBrush" Color="#EA580C"/>
+        <SolidColorBrush x:Key="AccentBlueBrush" Color="#3B82F6"/>
+
+        <Style x:Key="SidebarNavButtonBase" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource SidebarTextBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="Margin" Value="8,2,8,2"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="NavBd" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="NavBd" Property="Background" Value="#F1F5F9"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SidebarNavItemActive" TargetType="Button" BasedOn="{StaticResource SidebarNavButtonBase}">
+            <Setter Property="Background" Value="#EFF6FF"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style x:Key="SidebarLogoutButton" TargetType="Button" BasedOn="{StaticResource SidebarNavButtonBase}">
+            <Setter Property="Foreground" Value="#B91C1C"/>
+            <Setter Property="Margin" Value="8,8,8,16"/>
+        </Style>
+
+        <Style x:Key="StatCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Padding" Value="24,20"/>
+            <Setter Property="Margin" Value="0,0,20,0"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="20" ShadowDepth="0" Opacity="0.05" Color="#0F172A"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernDataGridStyle" TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource BorderSubtleBrush}"/>
+            <Setter Property="RowHeight" Value="52"/>
+            <Setter Property="ColumnHeaderHeight" Value="40"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="White" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="20,24,20,20">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="36" Height="36" CornerRadius="9" Background="#EFF6FF" Margin="0,0,10,0">
+                            <Path Data="M12,2L12,22M2,12L22,12" Stroke="{StaticResource PrimaryBrush}" StrokeThickness="2" StrokeStartLineCap="Round" Stretch="Uniform" Margin="9"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Clinic Suite" FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource TextDarkBrush}"/>
+                            <TextBlock Text="Management" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Margin="0,0,0,8">
+                    <TextBlock Text="Main Menu" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" Margin="20,0,20,10"/>
+
+                    <Button x:Name="NavHomeButton" Style="{StaticResource SidebarNavItemActive}" Click="NavHome_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Viewbox Width="20" Height="20" Margin="0,0,12,0">
+                                <Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Data="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"/>
+                            </Viewbox>
+                            <TextBlock Text="Dashboard" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="NavAppointmentsButton" Style="{StaticResource SidebarNavButtonBase}" Click="NavAppointments_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Viewbox Width="20" Height="20" Margin="0,0,12,0">
+                                <Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Data="M19,3H18V1H16V3H8V1H6V3H5A2,2,0,0,0,3,5V19A2,2,0,0,0,5,21H19A2,2,0,0,0,21,19V5A2,2,0,0,0,19,3M19,19H5V8H19V19M7,10H12V15H7V10Z"/>
+                            </Viewbox>
+                            <TextBlock Text="Schedule" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="NavPatientsButton" Style="{StaticResource SidebarNavButtonBase}" Click="NavPatients_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Viewbox Width="20" Height="20" Margin="0,0,12,0">
+                                <Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Data="M12,4A4,4,0,1,1,8,8,4,4,0,0,1,12,4M12,14C8.67,14,6,16,6,20V22H18V20C18,16,15.33,14,12,14Z"/>
+                            </Viewbox>
+                            <TextBlock Text="Patients" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <Button Grid.Row="2" Style="{StaticResource SidebarLogoutButton}" Click="Logout_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Viewbox Width="20" Height="20" Margin="0,0,12,0">
+                            <Path Fill="#B91C1C" Data="M17,7L15.59,8.41L18.17,11H8V13H18.17L15.59,15.59L17,17L22,12L17,7M4,5H12V3H4C2.9,3,2,3.9,2,5V19C2,20.1,2.9,21,4,21H12V19H4V5Z"/>
+                        </Viewbox>
+                        <TextBlock Text="Sign Out" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- Main Workspace -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Analytics Top Bar -->
+            <Grid Grid.Row="0" Margin="32,24,32,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Total Patients Card -->
+                <Border Grid.Column="0" Style="{StaticResource StatCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Total Patients" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}"/>
+                        <Grid Margin="0,8,0,0">
+                            <TextBlock x:Name="TotalPatientsText" Text="0" FontSize="28" FontWeight="Bold" Foreground="{StaticResource TextDarkBrush}"/>
+                            <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#EFF6FF" Width="40" Height="40" CornerRadius="10">
+                                <Path Data="M12,4A4,4,0,1,1,8,8,4,4,0,0,1,12,4M12,14C8.67,14,6,16,6,20V22H18V20C18,16,15.33,14,12,14Z" Fill="{StaticResource AccentBlueBrush}" Stretch="Uniform" Margin="10"/>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Today's Total Card -->
+                <Border Grid.Column="1" Style="{StaticResource StatCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Today's Total" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}"/>
+                        <Grid Margin="0,8,0,0">
+                            <TextBlock x:Name="TodayTotalText" Text="0" FontSize="28" FontWeight="Bold" Foreground="{StaticResource TextDarkBrush}"/>
+                            <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#F8FAFC" Width="40" Height="40" CornerRadius="10">
+                                <Path Data="M19,19H5V8H19V19M16,1V3H8V1H6V3H5C3.89,3 3,3.9 3,5V19A2,2,0,0,0,5,21H19A2,2,0,0,0,21,19V5C21,3.89 20.1,3 19,3H18V1M17,12H12V17H17V12Z" Fill="{StaticResource SidebarTextBrush}" Stretch="Uniform" Margin="10"/>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Pending Sessions Card -->
+                <Border Grid.Column="2" Style="{StaticResource StatCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Pending Today" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}"/>
+                        <Grid Margin="0,8,0,0">
+                            <TextBlock x:Name="PendingCountText" Text="0" FontSize="28" FontWeight="Bold" Foreground="{StaticResource AccentOrangeBrush}"/>
+                            <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#FFF7ED" Width="40" Height="40" CornerRadius="10">
+                                <Path Data="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" Fill="{StaticResource AccentOrangeBrush}" Stretch="Uniform" Margin="10"/>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Completed Card -->
+                <Border Grid.Column="3" Style="{StaticResource StatCardStyle}" Margin="0">
+                    <StackPanel>
+                        <TextBlock Text="Completed Today" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}"/>
+                        <Grid Margin="0,8,0,0">
+                            <TextBlock x:Name="CompletedCountText" Text="0" FontSize="28" FontWeight="Bold" Foreground="{StaticResource AccentGreenBrush}"/>
+                            <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#F0FDF4" Width="40" Height="40" CornerRadius="10">
+                                <Path Data="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M10,17L5,12L6.41,10.59L10,14.17L17.59,6.58L19,8L10,17Z" Fill="{StaticResource AccentGreenBrush}" Stretch="Uniform" Margin="10"/>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Admin Only: Doctor Performance -->
+            <Border x:Name="AdminPerformanceSection" Grid.Row="1" Background="White" CornerRadius="16" Margin="32,24,32,0" Padding="24" Visibility="Collapsed">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="20" ShadowDepth="0" Opacity="0.05" Color="#0F172A"/>
+                </Border.Effect>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+                        <Border Background="#EFF6FF" Width="36" Height="36" CornerRadius="9" Margin="0,0,12,0">
+                            <Path Data="M12,4A4,4,0,0,1 16,8A4,4,0,0,1 12,12A4,4,0,0,1 8,8A4,4,0,0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" Fill="{StaticResource PrimaryBrush}" Stretch="Uniform" Margin="8"/>
+                        </Border>
+                        <TextBlock Text="Financial Intelligence &amp; Performance" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextDarkBrush}" VerticalAlignment="Center"/>
+                        
+                        <!-- Clinic-wide totals -->
+                        <StackPanel Orientation="Horizontal" Margin="40,0,0,0">
+                            <StackPanel Margin="0,0,24,0">
+                                <TextBlock Text="Total Month Revenue" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
+                                <TextBlock x:Name="ClinicMonthRevenueText" Text="0.00 ج.م" FontSize="16" FontWeight="Bold" Foreground="#16A34A"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="Total Year Revenue" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
+                                <TextBlock x:Name="ClinicYearRevenueText" Text="0.00 ج.م" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <DataGrid x:Name="DoctorPerformanceGrid" Grid.Row="1" Style="{StaticResource ModernDataGridStyle}" Height="200" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{StaticResource BorderSubtleBrush}" Background="White" BorderThickness="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Doctor Name" Binding="{Binding DoctorName}" Width="*">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Setter Property="VerticalAlignment" Value="Center"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            
+                            <DataGridTextColumn Header="Month Earnings" Binding="{Binding CurrentMonthRevenue, StringFormat={}{0:N2} ج.م}" Width="150">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="#16A34A"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="VerticalAlignment" Value="Center"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Year-to-Date" Binding="{Binding YearToDateRevenue, StringFormat={}{0:N2} ج.م}" Width="150">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="VerticalAlignment" Value="Center"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTemplateColumn Header="Active Patients" Width="120">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Path Data="M12,4A4,4,0,1,1,8,8,4,4,0,0,1,12,4M12,14C8.67,14,6,16,6,20V22H18V20C18,16,15.33,14,12,14Z" Fill="{StaticResource AccentBlueBrush}" Width="12" Height="12" Stretch="Uniform" Margin="0,0,8,0"/>
+                                            <TextBlock Text="{Binding ActivePatients}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="Actions" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="View Archive" 
+                                                Padding="12,4" 
+                                                FontSize="11" 
+                                                FontWeight="SemiBold"
+                                                Background="#F1F5F9"
+                                                BorderThickness="0"
+                                                Cursor="Hand"
+                                                Click="ViewDoctorArchive_Click">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <!-- Dynamic View Host -->
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                <ContentControl x:Name="MainContentHost" Margin="32,24" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>
